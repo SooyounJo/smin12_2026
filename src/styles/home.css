@@ -1,0 +1,83 @@
+/* ---------- home: stitched object on the left, halftone field on the right ---------- */
+main { position: fixed; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+#left { position: relative; background: var(--bg); overflow: hidden; }
+#right { position: relative; }
+#lc { touch-action: none; cursor: grab; }
+#lc:active { cursor: grabbing; }
+
+#stage { position: fixed; inset: 0; z-index: 2; background: var(--blue); clip-path: inset(0 0 0 50%); transition: clip-path .9s cubic-bezier(.7,0,.2,1); cursor: pointer; }
+#stage canvas { transition: opacity .8s; }
+#stage.over { outline: 3px dashed #fff; outline-offset: -10px; }
+#cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1; transform-origin: 50% 48%; transition: opacity .8s ease, scale 0s; }
+.scrim { position: absolute; inset: 0; opacity: 0; transition: opacity 1s; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0) 24%, rgba(0,0,0,0) 42%, rgba(0,0,0,.8)); }
+
+/* opening a project: the stage covers the screen, then the cover photo resolves */
+body.detail #stage { clip-path: inset(0); cursor: default; }
+body.detail.photo #cover, body.detail.photo .scrim { opacity: 1; }
+body.detail.photo #cover { scale: 1.1; transition: opacity .8s ease, scale 2.6s cubic-bezier(.2,.6,.2,1); }
+body.detail.photo #stage canvas { opacity: 0; }
+
+#ui { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+#ui button { pointer-events: auto; }
+
+.meta { position: absolute; left: var(--m); top: var(--top); margin: 0; font-size: clamp(13px,1.75vh,20px); line-height: 2.6vh; pointer-events: none; transition: color .6s; }
+.meta span, .meta b { transition: opacity .4s, transform .5s; }
+.meta b { display: block; font-weight: 700; }
+.meta span { display: block; }
+#metaMain { transition: opacity .35s, transform .45s; }
+body.detail #metaMain { opacity: 0; transform: translateY(-10px); }
+#metaDetail { color: #fff; }
+#metaDetail > * { opacity: 0; transform: translateY(10px); }
+body.detail.info-on #metaDetail > * { opacity: 1; transform: none; }
+#metaDetail > *:nth-child(2) { transition-delay: .08s; }
+#metaDetail > *:nth-child(3) { transition-delay: .16s; }
+
+.head { position: absolute; left: 0; top: 0; display: flex; align-items: flex-end; gap: 2.4vw; pointer-events: none; transition: opacity .22s, transform .8s cubic-bezier(.7,0,.2,1); }
+.title { margin: 0; font-weight: 700; font-size: min(6.6vw,7.8vh); line-height: 1; letter-spacing: -.04em; white-space: nowrap; width: max-content; transition: color .7s; }
+body.detail .title { color: #fff; }
+
+.dots { display: none; gap: 8px; padding-bottom: .6vh; pointer-events: auto; transition: opacity .4s; }
+body.detail .dots { opacity: 0; pointer-events: none; }
+.dots button { min-width: 10px; height: 22px; border: 0; background: none; cursor: pointer; padding: 0; display: grid; place-items: center start; }
+.dots button::after { content: ""; width: 10px; height: 10px; border-radius: 5px; background: rgba(13,13,15,.2); transition: width .25s, background .25s; }
+.dots button:hover::after { background: rgba(13,13,15,.5); }
+.dots button[aria-current=true]::after { background: var(--ink); width: 26px; }
+
+/* the one-liner card on the right, typed out letter by letter */
+.card { all: unset; box-sizing: border-box; border-radius: 1.6vh; position: absolute; left: 75vw; top: var(--bot2); transform: translateX(-50%); width: calc(50vw - 4*var(--m)); background: #fff; color: #111; padding: 12px 18px; box-shadow: 0 8px 30px rgba(0,0,0,.18); cursor: pointer; transition: opacity .4s, transform .5s; }
+.card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+body.detail .card { opacity: 0; transform: translate(-50%,14px); pointer-events: none !important; }
+.card p { margin: 0; font-size: clamp(15px,1.5vw,19px); line-height: 1.35; min-height: 2.7em; }
+.card p::after { content: ""; display: inline-block; width: 2px; height: 1em; background: #111; margin-left: 2px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* project info under the cover photo */
+.info { position: absolute; inset: 0; color: #fff; }
+.info > div { position: absolute; top: var(--bot2); opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .6s; }
+body.detail.info-on .info > div { opacity: 1; transform: none; }
+.info .role { left: 50vw; transition-delay: .12s; }
+.info .topic { left: var(--c4); width: 22.4vw; transition-delay: .24s; }
+.info h2 { margin: 0 0 1.3vh; font-size: clamp(14px,1.85vh,22px); font-weight: 400; line-height: 2.8vh; opacity: .85; }
+.info .pills { display: flex; gap: .85vw; }
+.info .pills span { display: grid; place-items: center; width: 9.3vw; height: 4.2vh; border-radius: 99px; background: #fff; color: #111; font-weight: 500; font-size: clamp(12px,1.6vh,18px); }
+.info p { margin: 0; font-size: clamp(12px,1.6vh,18px); line-height: 2.4vh; word-break: keep-all; }
+
+.backb { position: fixed; top: calc(var(--top) - 1.6vh); right: var(--m); z-index: 30; display: none; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 99px; background: rgba(20,20,22,.55); backdrop-filter: blur(10px); color: #fff; font: inherit; font-size: 15px; cursor: pointer; }
+.backb:hover { background: rgba(20,20,22,.8); }
+body.detail .backb { display: flex; }
+
+#scrollHint { all: unset; position: fixed; z-index: 6; left: 46vw; bottom: 3.6vh; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 1vh; cursor: pointer; color: #111; font-size: clamp(11px,1.45vh,16px); letter-spacing: .06em; transition: opacity .5s; }
+#scrollHint i { position: relative; width: 1px; height: 6vh; background: rgba(0,0,0,.18); overflow: hidden; }
+#scrollHint i::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 45%; background: #111; animation: hintDrop 1.6s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes hintDrop { 0% { transform: translateY(-100%); } 100% { transform: translateY(230%); } }
+body.detail #scrollHint, body.pages-on #scrollHint { opacity: 0; pointer-events: none; }
+
+/* layout guide, toggled with the G key */
+#gridov { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: none; }
+#gridov.on { display: block; }
+#gridov i { position: absolute; background: rgba(0,200,255,.7); }
+
+@media (max-width: 760px) {
+  .title { font-size: min(12vw,7vh); }
+  .card { left: 50%; width: calc(100vw - 2*var(--m)); top: auto; bottom: var(--m); }
+}

@@ -1,0 +1,122 @@
+/* ---------- project pages, scrolled after the cover ---------- */
+#pages { position: fixed; inset: 0; z-index: 5; overflow-y: auto; overflow-x: hidden; visibility: hidden; scrollbar-width: none; color: #111; scroll-snap-type: y mandatory; }
+#pages::-webkit-scrollbar { display: none; }
+body.pages-on #pages { visibility: visible; }
+/* reaching the end: the pages slide up and away, revealing the home screen */
+body.endSlide #pages { visibility: visible !important; transform: translateY(-100vh); transition: transform 1s cubic-bezier(.6,0,.2,1); }
+
+/* every page snaps; long scroll-driven pages snap once per step */
+#pages section { position: relative; height: 100vh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+#pages .snap { position: absolute; left: 0; width: 1px; height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
+#pages .spacer { background: none; }
+#pages .big { max-width: 22.6vw; }
+
+.ptitle { position: absolute; left: 0; right: 0; top: 2.5vh; margin: 0; text-align: center; font-size: clamp(20px,3.2vh,40px); font-weight: 500; letter-spacing: -.02em; line-height: 4.3vh; }
+
+/* reveal: sections get .in while on screen */
+.rv { opacity: 0; transform: translateY(5vh); transition: opacity .9s, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.in .rv { opacity: 1; transform: none; }
+
+.cols > div { position: absolute; top: var(--bot2); padding-left: .9vw; width: 22vw; }
+.cols > div::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 0; background: currentColor; opacity: .35; transition: height 1s cubic-bezier(.2,.7,.2,1); }
+.in .cols > div::before { height: 9.5vh; }
+.cols h3 { margin: 0 0 1.6vh; font-size: clamp(13px,1.85vh,22px); font-weight: 400; line-height: 2.8vh; opacity: .5; }
+.cols p { margin: 0; font-size: clamp(12px,1.6vh,19px); line-height: 2.4vh; word-break: keep-all; }
+
+/* ---------- right-edge page nav ---------- */
+#pnav { position: fixed; z-index: 30; right: 1.4vw; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 1.6vh; opacity: 0; pointer-events: none; transition: opacity .5s; }
+body.pages-on.detail #pnav { opacity: 1; pointer-events: auto; }
+#pnav button { all: unset; position: relative; display: flex; align-items: center; justify-content: flex-end; width: 3vw; height: 2.2vh; cursor: pointer; }
+#pnav i { display: block; width: 1.1vw; height: 2px; border-radius: 2px; background: #fff; mix-blend-mode: difference; opacity: .55; transition: width .35s, opacity .35s; }
+#pnav button.on i { width: 2.4vw; opacity: 1; }
+#pnav button:hover i { opacity: 1; }
+#pnav span { position: absolute; right: calc(100% + .4vw); padding: .6vh 1vw; border-radius: 99px; background: #fff; color: #111; font-size: clamp(11px,1.5vh,16px); font-weight: 500; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.18); opacity: 0; translate: 6px 0; transition: opacity .25s, translate .25s; pointer-events: none; }
+#pnav button:hover span, #pnav button:focus-visible span { opacity: 1; translate: 0 0; }
+
+/* ---------- concept: shares the cover's pinned screen, the words change and the image stays ---------- */
+#pages section.dual { height: 200vh !important; overflow: visible !important; }
+.dual > .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.dual .sc2 { position: absolute; inset: 0; background: rgba(0,0,0,.38); opacity: 0; transition: opacity .8s; pointer-events: none; }
+.dual.two .sc2 { opacity: 1; }
+.cx { position: absolute; inset: 0; color: #fff; pointer-events: none; }
+.cx .cbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
+.dual.two .cx .cbg { opacity: 1; }
+.cx .cbgs { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,0) 28%, rgba(0,0,0,0) 55%, rgba(0,0,0,.82)); opacity: 0; transition: opacity 1s; pointer-events: none; }
+.dual.two .cx .cbgs { opacity: 1; }
+.cx .info > div { opacity: 1; transform: none; }
+.cx .info .pills { flex-wrap: wrap; gap: .8vh .5vw; max-width: 22.4vw; }
+.cx .info .pills span { width: auto; padding: 0 1.1vw; white-space: nowrap; }
+.cx .key { position: absolute; left: var(--m); top: var(--bot2); margin: 0; font-size: min(6.6vw,7.8vh); line-height: 1; font-weight: 500; letter-spacing: -.02em; }
+#pages .dual .cx .rv { opacity: 0; transform: translateY(2vh); transition: opacity .6s, transform .8s cubic-bezier(.2,.7,.2,1); }
+#pages .dual.two .cx .rv { opacity: 1; transform: none; }
+
+/* ---------- topic: the 3D model, then the notification screens ---------- */
+#pages section.nmAngle { height: 200vh; overflow: visible; }
+.nmAngle { background: linear-gradient(rgba(8,8,10,.62), rgba(8,8,10,.7)), url(/img/env-bg.jpg) 50% 62%/auto 165% no-repeat; color: #fff; }
+.nmAngle .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+/* --p (0..1) is set from the scroll: the model slides left and grows as the screens come in */
+.nmAngle .stage { position: absolute; left: var(--m); right: var(--m); top: 4vh; height: 78vh; cursor: ew-resize; touch-action: none; user-select: none; outline: none; translate: calc(var(--p,0)*-25.6vw) calc(var(--p,0)*5vh); scale: calc(1 + var(--p,0)*0.38); }
+.nmAngle.two .stage { cursor: default; }
+.nmAngle canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nmAngle .big { position: absolute; left: var(--m); top: var(--bot2); margin: 0; font-size: clamp(20px,3.3vh,40px); font-weight: 500; line-height: 1.15; letter-spacing: -.02em; }
+.nmAngle .ptitle .t2 { display: none; }
+.nmAngle.two .ptitle .t1 { display: none; }
+.nmAngle.two .ptitle .t2 { display: inline; }
+.nmAngle .tx { transition: opacity .6s, filter .6s, transform .7s; }
+.nmAngle.two .tx { opacity: 0; filter: blur(8px); transform: translateY(3vh); pointer-events: none; }
+.nmAngle .mpick { position: absolute; left: 50vw; right: var(--m); top: var(--top2); bottom: calc(100vh - var(--bot2) - 4.2vh); display: grid; grid-template-columns: repeat(4,1fr); gap: .9vw; align-items: end; pointer-events: none; }
+.nmAngle.two .mpick { pointer-events: auto; }
+.nmAngle .mpick button { font: inherit; border: 0; padding: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1.6vh; opacity: 0; transform: translateY(5vh); filter: blur(12px); transition: opacity .8s, transform 1s cubic-bezier(.2,.7,.2,1), filter .8s; }
+.nmAngle.two .mpick button { opacity: 1; transform: none; filter: none; }
+.nmAngle .mpick img { width: 100%; aspect-ratio: 435/779; object-fit: cover; border-radius: 1.8vh; outline: 2px solid transparent; outline-offset: 4px; transition: outline-color .3s, opacity .3s; opacity: .55; }
+.nmAngle .mpick button.on img, .nmAngle .mpick button:hover img { opacity: 1; }
+.nmAngle .mpick button.on img { outline-color: #fff; }
+.nmAngle .mpick span { padding: .7vh 1.2vw; border-radius: 99px; background: rgba(255,255,255,.5); color: #111; font-size: clamp(12px,1.6vh,18px); font-weight: 500; transition: background .3s; }
+.nmAngle .mpick button.on span { background: #fff; }
+
+/* ---------- flow: scroll-pinned pairs ---------- */
+.swf { background: #000; color: #fff; overflow: visible !important; }
+.swf .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.swf figure { position: absolute; top: var(--top2); height: 72.1vh; margin: 0; border-radius: 2.6vh; overflow: hidden; background: #111; opacity: 0; transform: translateY(6vh); filter: blur(14px); transition: opacity 1s ease, transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.1s ease; }
+.swf.in figure { opacity: 1; transform: none; filter: none; }
+.swf .sf0 { left: var(--m); width: 46vw; }
+.swf .sf1 { left: 50vw; width: 47.6vw; transition-delay: .12s; }
+.swf figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: blur(16px); transform: scale(1.04); transition: opacity .8s ease, filter .9s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.swf figure img.on { opacity: 1; filter: none; transform: none; }
+.swf .sc0, .swf .sc1 { position: absolute; top: var(--bot2); width: 22vw; height: 12vh; padding-left: .9vw; border-left: 1px solid rgba(255,255,255,.35); }
+.swf .sc0 { left: var(--m); }
+.swf .sc1 { left: 50vw; }
+.swf .sc0 > div, .swf .sc1 > div { position: absolute; left: .9vw; top: 0; right: 0; opacity: 0; transform: translateY(1.5vh); filter: blur(6px); transition: opacity .6s, transform .7s cubic-bezier(.2,.7,.2,1), filter .6s; }
+.swf .sc0 > div.on, .swf .sc1 > div.on { opacity: 1; transform: none; filter: none; transition-delay: .15s; }
+.swf h3 { margin: 0 0 1.6vh; font-size: clamp(13px,1.85vh,22px); font-weight: 400; line-height: 2.8vh; opacity: .6; }
+.swf p { margin: 0; font-size: clamp(12px,1.6vh,19px); line-height: 2.4vh; word-break: keep-all; }
+.swf .sdots { position: absolute; right: var(--m); top: var(--bot2); display: flex; gap: .5vw; }
+.swf .sdots i { width: .5vw; height: .5vw; min-width: 6px; min-height: 6px; border-radius: 50%; background: #fff; opacity: .3; transition: opacity .4s; }
+.swf .sdots i.on { opacity: 1; }
+
+/* ---------- exhibition / view: photos rise in from below ---------- */
+.pEx { background: #000; color: #fff; }
+.pEx figure { position: absolute; margin: 0; border-radius: 2.2vh; overflow: hidden; opacity: 0; transform: translateY(6vh); filter: blur(14px); transition: opacity 1s ease, transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.1s ease; }
+.pEx.in figure { opacity: 1; transform: none; filter: blur(0); }
+.pEx figure img, .pEx figure video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); transition: transform 2.2s cubic-bezier(.2,.7,.2,1) .2s; }
+.pEx.in figure img, .pEx.in figure video { transform: scale(1); }
+.pEx .f1 { left: var(--m); top: var(--top2); width: 24vw; height: 57.7vh; }
+.pEx .f2 { left: var(--m); top: 69.4vh; width: 24vw; height: 23.9vh; transition-delay: .1s; }
+.pEx .f3 { left: 27.5vw; top: var(--top2); width: 70.1vw; height: 84vh; transition-delay: .18s; }
+
+.pEx .fgrid { background: none !important; border-radius: 0 !important; display: grid; grid-template-columns: repeat(6, min(calc((70.1vw - 5*.6vw)/6), calc((84vh - 4*.6vw)/5))); grid-auto-rows: min(calc((70.1vw - 5*.6vw)/6), calc((84vh - 4*.6vw)/5)); gap: .6vw; justify-content: end; align-content: end; overflow: visible !important; }
+.pEx .fgrid img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 1vh; transform: none !important; }
+
+/* view: a 6-column grid of square tiles on the right, two photos filling the rest on the left */
+.abView { --c: calc((84vh - 2.4vw)/5); --gw: calc(var(--c)*6 + 3vw); --lw: calc(95.2vw - var(--gw) - 1.2vw); }
+.abView .f1 { width: var(--lw) !important; height: calc(84vh*.69) !important; }
+.abView .f2 { width: var(--lw) !important; top: calc(var(--top2) + 84vh*.69 + 1.6vh) !important; height: calc(84vh*.31 - 1.6vh) !important; }
+.abView .fgrid { left: auto !important; right: var(--m); width: var(--gw) !important; height: 84vh !important; grid-template-columns: repeat(6, var(--c)) !important; grid-auto-rows: var(--c) !important; align-content: start !important; }
+
+/* ---------- end: transparent left half over the home screen, dark right half ---------- */
+.pEnd { background: transparent !important; }
+.pEnd::before { content: ''; position: absolute; left: 50vw; right: 0; top: 0; bottom: 0; background: #121214; }
+
+/* the 3D model rises in like every other picture; must stay last so its transition wins */
+.nmAngle .stage { opacity: 0; transform: translateY(6vh); filter: blur(14px); transition: opacity 1s ease, transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.1s ease !important; }
+.nmAngle.in .stage { opacity: 1; transform: none; filter: none; }

@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Wanted Sans";
+  src: url(/fonts/WantedSans.woff2) format("woff2");
+  font-weight: 400 1000;
+  font-display: swap;
+}
+
+/* layout grid: --m outer margin, --c2..--c4 column starts, --top/--bot band lines (press G to see them) */
+:root {
+  --ink: #0d0d0f;
+  --bg: #fff;
+  --blue: #0b4dff;
+  --m: 2.4vw;
+  --c2: 26.4vw;
+  --c3: 50vw;
+  --c4: 73.6vw;
+  --top: 6.7vh;
+  --top2: 9.3vh;
+  --bot1: 81.4vh;
+  --bot2: 83.7vh;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: var(--bg); }
+html { overflow: hidden; }
+html::-webkit-scrollbar { display: none; }
+html.lock { overflow: hidden; }
+body { font: 15px/1.4 "Wanted Sans", system-ui, sans-serif; color: var(--ink); }
+
+canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+button:focus-visible { outline: 2px solid #2e6bff; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
